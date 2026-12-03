@@ -1,0 +1,449 @@
+/* ==========================================================================
+    1. DESIGN TOKENS
+    ========================================================================== */
+:root {
+    --gray-96: hsl(0 0% 96%);
+    --gray-48: hsl(0 0% 48%);
+    --gray-24: hsl(0 0% 24%);
+    --gray-0:  hsl(0 0% 0%);
+
+    /* Default Semantic Theme Tokens (Dark) */
+    --surface-bg:     var(--gray-0);
+    --text-primary:   var(--gray-96);
+    --text-secondary: var(--gray-48);
+
+    /* Base Sizing & Typography Scale */
+    --unit-1x: 1.5rem; /* 24px */
+    --unit-2x: 3rem;   /* 48px */
+    --unit-4x: 6rem;   /* 96px */
+
+    --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-size-s: 0.875rem; /* 14px */
+    --font-size-m: 1.125rem; /* 18px */
+    --font-size-l: 3rem;     /* 48px */
+    --line-height-s: 1.5rem;
+    --line-height-m: 1.5rem;
+    --line-height-l: 3rem;
+
+    --grid-max-width: calc((100dvh - 9 * var(--unit-1x)) * 1.875);
+}
+
+[data-theme="light"] {
+    --surface-bg:   var(--gray-96);
+    --text-primary: var(--gray-0);
+}
+
+/* ==========================================================================
+    2. GLOBAL RESET & VIEWPORT SHELL
+    ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-family-base);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+}
+
+.viewport-shell {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    padding-block: var(--unit-2x);
+    padding-inline: clamp(var(--unit-1x), 6vw, var(--unit-2x));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 300ms ease, color 300ms ease;
+}
+
+.home-texture-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 350ms ease;
+    z-index: 0;
+}
+
+.viewport-shell[data-slide="0"] .home-texture-layer {
+    opacity: 1;
+}
+
+.home-texture-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ==========================================================================
+    3. NAVIGATION HIT ZONES
+    ========================================================================== */
+.nav-zone-overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    z-index: 10;
+}
+
+.nav-zone {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.viewport-shell[data-slide="0"] .nav-zone { cursor: pointer; }
+.viewport-shell:not([data-slide="0"]) .nav-zone--prev { cursor: w-resize; }
+.viewport-shell:not([data-slide="0"]) .nav-zone--next { cursor: e-resize; }
+
+/* ==========================================================================
+    4. CONTENT GRID & TYPOGRAPHY
+    ========================================================================== */
+.content-frame {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: var(--grid-max-width);
+    margin-inline: auto;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--unit-1x);
+    opacity: 0;
+    animation: slideFadeIn 280ms ease forwards;
+}
+
+.slide.is-active {
+    display: grid;
+}
+
+@keyframes slideFadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.type-l {
+    font-size: var(--font-size-l);
+    line-height: var(--line-height-l);
+    font-weight: 400;
+}
+
+.type-m-heading,
+.type-m-body,
+.type-m-muted {
+    font-size: var(--font-size-m);
+    line-height: var(--line-height-m);
+}
+
+.type-m-heading { font-weight: 600; }
+.type-m-body    { font-weight: 400; }
+.type-m-muted   { font-weight: 400; color: var(--text-secondary); }
+
+/* ==========================================================================
+    5. SLIDE-SPECIFIC LAYOUTS
+    ========================================================================== */
+
+/* --- SLIDE 0: HOME --- */
+.slide--home { align-items: center; }
+
+.home-wordmark {
+    font-weight: 200;
+    letter-spacing: 0.28em;
+}
+
+.home-name-group {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.home-name-zh {
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    margin-right: -0.25em;
+}
+
+.home-name-en {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: var(--font-size-m);
+    line-height: var(--line-height-m);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- SLIDE 1: BIO --- */
+.slide--bio { align-content: center; }
+
+.bio-portrait-frame {
+    height: calc(14 * var(--unit-1x));
+    aspect-ratio: 3 / 4;
+    max-width: 100%;
+    background-color: var(--gray-24);
+    overflow: hidden;
+}
+
+.bio-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bio-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1x);
+    max-width: 45rem;
+}
+
+/* --- SLIDE 2: EXHIBITIONS --- */
+.slide--exhibitions {
+    height: auto;
+    max-height: 100%;
+    margin-block: auto;
+    align-items: start;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.slide--exhibitions::-webkit-scrollbar { display: none; }
+
+.exhibitions-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1x);
+}
+
+.exhibition-item {
+    display: grid;
+    grid-template-columns: var(--unit-2x) 1fr;
+    column-gap: var(--unit-1x);
+    align-items: start;
+}
+
+/* --- STANDARD SELECT WORKS --- */
+.slide--work-standard { align-items: start; }
+
+.work-meta-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.25rem;
+}
+
+.work-art-col {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.artwork-canvas-box {
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artwork-canvas-box img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* --- PANORAMIC SELECT WORKS --- */
+.slide--work-panoramic {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.panoramic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--unit-1x);
+}
+
+.panoramic-meta-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.panoramic-art-wrap {
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panoramic-art-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+    6. RESPONSIVE OVERRIDES (< 800px)
+    ========================================================================== */
+@media (max-width: 799px) {
+    .nav-zone-overlay { display: none; }
+
+    .slide {
+    grid-template-columns: 1fr;
+    align-content: center;
+    }
+
+    /* Home */
+    .slide--home { position: relative; }
+    .slide--home.is-active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    }
+    .home-left {
+    position: absolute;
+    top: var(--unit-2x);
+    left: 0;
+    }
+
+    /* Bio */
+    .slide--bio {
+    align-content: stretch;
+    row-gap: var(--unit-2x);
+    }
+    .bio-portrait-frame {
+    height: 30dvh;
+    align-self: start;
+    }
+    .bio-text-col { grid-row: 2; }
+
+    /* Exhibitions (natural vertical scroll on mobile) */
+    html:has(.viewport-shell[data-slide="2"]),
+    body:has(.viewport-shell[data-slide="2"]),
+    .viewport-shell[data-slide="2"] {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    }
+    .slide--exhibitions {
+    flex: 1;
+    align-content: stretch;
+    row-gap: var(--unit-2x);
+    max-height: none;
+    overflow-y: visible;
+    }
+    .slide--exhibitions > div:first-child { align-self: start; }
+    .exhibitions-list { grid-row: 2; }
+    .viewport-shell[data-slide="2"] .footer-bar { margin-top: var(--unit-2x); }
+
+    /* Standard Works */
+    .slide--work-standard {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    align-items: stretch;
+    }
+    .work-meta-col { padding-top: 0; }
+    .work-art-col { justify-content: center; }
+
+    /* Panoramic Works */
+    .panoramic-header {
+    flex-direction: column;
+    gap: 0;
+    }
+    .panoramic-meta-right { text-align: left; }
+}
+
+/* ==========================================================================
+    7. BOTTOM-LEFT FOOTER NAVIGATION BAR
+    ========================================================================== */
+.footer-bar {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: var(--grid-max-width);
+    margin-inline: auto;
+    margin-top: var(--unit-1x);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: opacity 250ms ease;
+}
+
+.viewport-shell[data-slide="0"] .footer-bar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.footer-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: color 200ms ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible,
+.footer-link.is-current {
+    color: var(--text-primary);
+    outline: none;
+}
+
+.footer-works-counter {
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.footer-works-counter.is-visible {
+    opacity: 1;
+}
