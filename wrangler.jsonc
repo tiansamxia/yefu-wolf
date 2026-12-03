@@ -1,0 +1,8 @@
+{
+	"name": "yefu-wolf",
+	// Set this to today's date
+	"compatibility_date": "2026-12-02",
+	"assets": {
+		"directory": "."
+	}
+}
