@@ -208,7 +208,6 @@ html, body {
     height: calc(14 * var(--unit-1x));
     aspect-ratio: 3 / 4;
     max-width: 100%;
-    background-color: var(--gray-24);
     overflow: hidden;
 }
 
