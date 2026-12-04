@@ -340,12 +340,16 @@ html, body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     }
     .home-left {
     position: absolute;
     top: var(--unit-2x);
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    }
+    .home-wordmark {
+    margin-right: -0.28em;
     }
 
     /* Bio */
