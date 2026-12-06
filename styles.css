@@ -354,6 +354,7 @@ html, body {
 
     /* Bio */
     .slide--bio {
+    flex: 1;
     align-content: stretch;
     row-gap: var(--unit-2x);
     }
@@ -363,7 +364,10 @@ html, body {
     }
     .bio-text-col { grid-row: 2; }
 
-    /* Exhibitions (natural vertical scroll on mobile) */
+    /* Bio & Exhibitions (natural vertical scroll on mobile) */
+    html:has(.viewport-shell[data-slide="1"]),
+    body:has(.viewport-shell[data-slide="1"]),
+    .viewport-shell[data-slide="1"],
     html:has(.viewport-shell[data-slide="2"]),
     body:has(.viewport-shell[data-slide="2"]),
     .viewport-shell[data-slide="2"] {
@@ -380,6 +384,7 @@ html, body {
     }
     .slide--exhibitions > div:first-child { align-self: start; }
     .exhibitions-list { grid-row: 2; }
+    .viewport-shell[data-slide="1"] .footer-bar,
     .viewport-shell[data-slide="2"] .footer-bar { margin-top: var(--unit-2x); }
 
     /* Standard Works */
