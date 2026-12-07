@@ -404,6 +404,23 @@ html, body {
     .panoramic-meta-right { text-align: left; }
 }
 
+@media (min-width: 800px) and (max-height: 719px) {
+    html:has(.viewport-shell[data-slide="2"]),
+    body:has(.viewport-shell[data-slide="2"]),
+    .viewport-shell[data-slide="2"] {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    }
+    .slide--exhibitions {
+    max-height: none;
+    overflow-y: visible;
+    }
+    .viewport-shell[data-slide="2"] .footer-bar {
+    margin-top: var(--unit-2x);
+    }
+}
+
 /* ==========================================================================
     7. BOTTOM-LEFT FOOTER NAVIGATION BAR
     ========================================================================== */
