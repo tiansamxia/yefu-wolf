@@ -1,0 +1,58 @@
+# Block all standard search engines and web crawlers from indexing /works/
+User-agent: *
+Disallow: /works/
+
+# Explicitly block major AI crawlers and scrapers from /works/
+User-agent: GPTBot
+Disallow: /works/
+
+User-agent: ChatGPT-User
+Disallow: /works/
+
+User-agent: OAI-SearchBot
+Disallow: /works/
+
+User-agent: Google-Extended
+Disallow: /works/
+
+User-agent: GoogleOther
+Disallow: /works/
+
+User-agent: ClaudeBot
+Disallow: /works/
+
+User-agent: Claude-Web
+Disallow: /works/
+
+User-agent: anthropic-ai
+Disallow: /works/
+
+User-agent: CCBot
+Disallow: /works/
+
+User-agent: Meta-ExternalAgent
+Disallow: /works/
+
+User-agent: FacebookBot
+Disallow: /works/
+
+User-agent: Bytespider
+Disallow: /works/
+
+User-agent: PerplexityBot
+Disallow: /works/
+
+User-agent: Applebot-Extended
+Disallow: /works/
+
+User-agent: Amazonbot
+Disallow: /works/
+
+User-agent: cohere-ai
+Disallow: /works/
+
+User-agent: Diffbot
+Disallow: /works/
+
+User-agent: ImagesiftBot
+Disallow: /works/
